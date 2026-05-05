@@ -1,4 +1,5 @@
 import { createServerFn } from '@tanstack/react-start'
+import { getImageFromDB } from './image.server'
 
 // GET request (default)
 export const getData = createServerFn().handler(async () => {
@@ -18,4 +19,9 @@ export const getUser = createServerFn({ method: 'GET' })
   .inputValidator((data: { id: string }) => data)
   .handler(async ({ data }) => {
     return ({ id: data.id, name: 'John Doe' })
+})
+
+export const getImages = createServerFn({method: 'GET'}).handler(async() => {
+  const resImages = await getImageFromDB()
+  return resImages
 })

@@ -1,5 +1,7 @@
 import { createServerFn } from "@tanstack/react-start";
 
-const login = createServerFn().handler(async ({ username }) => {
-    // login with username only
-})
+export const getUser = createServerFn({ method: 'GET' })
+  .inputValidator((data: { id: string }) => data)
+  .handler(async ({ data }) => {
+    return (data.id)
+  })
